@@ -1,0 +1,83 @@
+# Theming
+
+Luma's look is entirely CSS-variable driven.
+
+## A theme is a folder with two files
+
+```
+my-theme/
+├── theme.json     # manifest
+└── theme.css      # the stylesheet
+```
+
+`theme.json`:
+
+```json
+{
+  "id": "my-theme",
+  "name": "My Theme",
+  "author": "you",
+  "version": "1.0.0",
+  "description": "A short description.",
+  "type": "dark",
+  "css": "theme.css"
+}
+```
+
+`id` is what you set `appearance.theme` to in `config.toml` (see [[Configuration]]) - make it a unique, filesystem-safe slug.
+
+## Starting from the default theme
+
+Copy [`src-tauri/resources/themes/luma-default/`](https://github.com/LegacyHeaven/luma/tree/main/src-tauri/resources/themes/luma-default) as a starting point. Its `theme.css` defines every custom property Luma's markup relies on:
+
+```css
+:root {
+  --color-white: #fff;
+  --color-dark-mode: #0a0510;
+  --color-purple: #8000ff;
+  --color-light-purple: #cf59e6;
+  --color-light-blue: #f5f2ff;
+  --color-gray: #c4c4c4;
+  --box-first-color: #180d29;      /* dropdown item background */
+  --box-border-color: #3a1f5c;     /* borders throughout */
+  --font-family: 'Fira Code', 'JetBrains Mono', 'Cascadia Code', monospace;
+}
+```
+
+A palette swap is the fastest theme to make: copy the folder, edit these ten variables, rename `id`/`name`/`author`, done. For a deeper reskin, the classes it styles are commented in `theme.css` - `.brand`, `.motto`, `.searchbar-tag`, `.search-box`, `.engine-selector` / `.engine-list`, `.hint`, and the `body.spotlight-mode` rules for the floating spotlight panel specifically (see below).
+
+## Installing a theme
+
+Drop the folder into `<config dir>/themes/` (Settings → "Open themes folder" takes you straight there). It shows up in the theme picker right away - Luma re-scans that folder each time Settings loads.
+
+## Custom CSS without a whole new theme
+
+Settings has a "Custom CSS" box for small tweaks that load after the active theme. It's saved to `config.toml` as `appearance.custom_css`.
+
+## Spotlight mode
+
+The floating spotlight reuses the same `theme.css`, so your theme works there automatically. Luma adds a `spotlight-mode` class to `<body>` when running in that mode - use it to hide chrome that doesn't belong in a small floating window, and style the panel itself:
+
+```css
+body.spotlight-mode .hint,
+body.spotlight-mode .particles,
+body.spotlight-mode .motto {
+  display: none;
+}
+
+body.spotlight-mode .search-shell {
+  background: rgba(10, 5, 16, .92);
+  border-radius: 12px;
+  backdrop-filter: blur(18px);
+}
+```
+
+`.search-shell` wraps the engine selector and search box - it's what should look like a floating panel.
+
+## Sharing a theme
+
+No theme marketplace yet - share your folder as a GitHub Gist, or open a PR (see [[Contributing]]).
+
+## Next
+
+- [[Configuration]] to set `appearance.theme` to your new theme's `id`
