@@ -5,7 +5,7 @@
 <h1 align="center">Luma</h1>
 <p align="center"><em>One search. Every direction.</em></p>
 
-Luma is a spotlight-style search launcher for Linux, macOS, and Windows, built with [Tauri](https://tauri.app). Its search box, **BangDeck**, turns a plain query or a `!bang` shortcut into a jump straight to one of about 70 search engines - Google, YouTube, GitHub, Wikipedia, Amazon, and plenty more.
+Luma is a spotlight-style search launcher for Linux, macOS, and Windows, built with [Tauri](https://tauri.app). Its search box, **BangDeck**, turns a plain query or a `!bang` shortcut into a jump straight to one of about 70 search engines - Google, YouTube, GitHub, Wikipedia, Amazon, and plenty more - or to a file or app on your own PC with `!mypc` and `!open`.
 
 ## Wiki contents
 
@@ -18,7 +18,7 @@ Luma is a spotlight-style search launcher for Linux, macOS, and Windows, built w
 ## At a glance
 
 - **Two ways to search** - a normal resizable window, or a floating spotlight opened with a global shortcut (`Alt+Space` by default, changeable in Settings)
-- **About 70 built-in search engines**, each reachable by its own `!bang` (`!yt`, `!gh`, `!wiki`, ...)
+- **About 70 built-in search engines**, each reachable by its own `!bang` (`!yt`, `!gh`, `!wiki`, ...) - only Google, MyPC, and Open show by default; the rest are one toggle away in Settings
 - **Results open however you like** - your default browser, or Luma's own built-in browser window
 - **Fully themeable** - CSS-variable themes, drop-in folders, live switching from Settings
 - **One binary, no installer** - every release is a single runnable executable per platform, nothing to install or uninstall
