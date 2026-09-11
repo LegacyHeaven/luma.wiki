@@ -17,6 +17,10 @@ browser_mode = "system"          # "system" or "builtin"
 default_engine = "Google"        # used when no !bang is typed
 start_at_login = false
 close_spotlight_on_blur = true
+debug_logging = false
+check_for_updates = true
+show_spotlight_branding = false
+disable_animations = false
 
 [appearance]
 theme = "luma-default"           # a folder name under <config dir>/themes/
@@ -24,7 +28,13 @@ custom_css = ""                  # extra CSS appended after the theme
 
 [window]
 spotlight_width = 640
-spotlight_position = "top-center"  # "top-center" or "center"
+spotlight_position = "center"    # "top-center", "center", or "custom"
+main_window_size = "default"     # "compact", "default", or "roomy"
+
+[search]
+enabled_builtin_engines = ["Google", "MyPC", "Open"]
+custom_engines = []
+custom_apps = []
 ```
 
 ## `shortcut`
@@ -42,17 +52,28 @@ The Settings window's shortcut field records this for you - click it and press y
 
 When `true` (default), clicking away from the spotlight or switching apps hides it automatically, like macOS Spotlight. Set `false` if you'd rather it stay open until you press the shortcut again or hit `Esc`.
 
+## Other `[general]` flags
+
+- `debug_logging` - keeps the Settings page's debug console (hold `Shift+L` to reveal it) open on future launches. The log itself is always collected either way.
+- `check_for_updates` - silently checks GitHub Releases on launch and shows an "Update available" banner. Settings' "Check for updates" button works regardless of this setting.
+- `show_spotlight_branding` - shows a small "LUMA." wordmark above the spotlight bar.
+- `disable_animations` - turns off the spotlight and main-window entrance animation.
+
 ## `default_engine`
 
 The engine used when you type a plain query with no `!bang`. Must match a `name` in the engine list - see [[Bangs and Search Engines]].
 
 ## Window settings
 
-`spotlight_width` is in pixels. `spotlight_position` is `"top-center"` (default, near the top of the screen) or `"center"` (vertically centered too).
+- `spotlight_width` is in pixels - the visible width of the pill itself (the window itself is somewhat wider, to leave room for the pill's glow).
+- `spotlight_position` is `"center"` (default), `"top-center"` (near the top of the screen), or `"custom"` - a point you clicked with Settings' "Pick position" overlay, stored in `spotlight_custom_x`/`spotlight_custom_y` as a fraction of your screen so it survives a resolution change.
+- `main_window_size` is `"compact"`, `"default"`, or `"roomy"`.
 
-## Engines aren't in `config.toml`
+## `[search]`: engines and apps
 
-The search-engine list is compiled into the binary from `src-tauri/resources/engines.json`, not read from config at runtime. See [[Bangs and Search Engines]] for the schema and how to add your own.
+- `enabled_builtin_engines` - which of the built-in catalog show up in the engine picker and respond to their `!bang`. Google, MyPC, and Open are on by default; everything else in `engines.json` can be turned on from Settings' "More search engines" list. See [[Bangs and Search Engines]].
+- `custom_engines` - your own engines, added from Settings' "Search engines" section - no rebuild required.
+- `custom_apps` - apps you pointed `!open` at by hand after it couldn't find them on its own. See [[Bangs and Search Engines]].
 
 ## Next
 
