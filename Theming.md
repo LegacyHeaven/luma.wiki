@@ -48,7 +48,10 @@ A palette swap is the fastest theme to make: copy the folder, edit these ten var
 
 ## Installing a theme
 
-Drop the folder into `<config dir>/themes/` (Settings → "Open themes folder" takes you straight there). It shows up in the theme picker right away - Luma re-scans that folder each time Settings loads.
+Two ways:
+
+- **From the marketplace** - Settings → Appearance → Theme marketplace shows community themes with live color previews. Click one to install, no restart needed - it shows up in the theme picker right above it like any other theme.
+- **By hand** - drop the folder into `<config dir>/themes/` (Settings → "Open themes folder" takes you straight there), or paste a `theme.css` URL into the marketplace section's "Add theme by URL" box. Luma re-scans the themes folder each time Settings loads.
 
 ## Custom CSS without a whole new theme
 
@@ -76,7 +79,9 @@ body.spotlight-mode .search-shell {
 
 ## Sharing a theme
 
-No theme marketplace yet - share your folder as a GitHub Gist, or open a PR (see [[Contributing]]).
+Add it to the in-app marketplace: put your theme's folder under `marketplace/themes/<your-id>/` in this repo, add an entry to `marketplace/index.json` pointing at its raw `theme.css`/`theme.json` URLs (see the existing entries for the shape), and open a PR (see [[Contributing]]). Once merged, it shows up for everyone under Settings → Appearance → Theme marketplace - no update needed.
+
+You can also just share the folder as a GitHub Gist, or point people at the "Add theme by URL" box if you'd rather not go through the marketplace.
 
 ## Next
 
