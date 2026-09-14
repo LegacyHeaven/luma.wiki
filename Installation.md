@@ -30,9 +30,24 @@ Double-click `luma-windows-x64.exe`. Windows SmartScreen may warn you about an u
 
 The first time you run it from somewhere like your Downloads folder, Luma copies itself into `%LOCALAPPDATA%\Luma\luma.exe`, adds a shortcut to your Desktop and Start Menu, and relaunches from there - a Discord-style first-run install, minus an actual installer. Every later launch (including from those shortcuts, or double-clicking a fresh download again) just runs the installed copy - nothing gets re-copied once it's there.
 
+### Uninstalling
+
 To uninstall on Windows or Linux, delete the installed copy (`%LOCALAPPDATA%\Luma` on Windows, `~/.local/share/Luma` on Linux) and its shortcut(s); on macOS, delete the binary itself. Luma keeps its config under your OS's normal app-config directory (see [[Configuration]]) either way, which you can remove separately if you want a totally clean slate.
 
-## Building from source
+## Troubleshooting
+
+**Windows says "Windows protected your PC" (SmartScreen).** This is normal for a binary that isn't code-signed with an EV certificate - it's not a virus warning specific to Luma. Click "More info", then "Run anyway". It only appears once per downloaded file.
+
+**macOS says the file is "damaged" or can't be opened.** You double-clicked instead of right-clicking. Delete the file, re-download, then right-click (or Control-click) it and choose "Open" - this shows an explicit Gatekeeper prompt with an "Open" button that a plain double-click never does.
+
+**Your antivirus flags or quarantines the download.** Unsigned executables from a new publisher commonly trigger heuristic flags on Windows Defender and third-party AV. If you want to verify the file yourself before running it, build it from source instead (below) so you know exactly what went into the binary.
+
+**Nothing happens when you launch it a second time from Downloads.** That's expected - the first run already relocated Luma to its installed location and relaunched from there. Use the shortcut it created (Desktop/Start Menu on Windows, the `.desktop` entry on Linux) instead of the original downloaded file.
+
+**You want to move Luma to a different folder.** There's no supported "move" - uninstall (above) and then run a freshly downloaded binary from the location you want; it will reinstall itself there.
+
+<details>
+<summary><b>Building from source</b> (click to expand) - for contributors and anyone who wants to build it themselves instead of using a prebuilt binary.</summary>
 
 You'll need:
 
@@ -49,6 +64,10 @@ npm run build   # produce a release binary at src-tauri/target/release/luma
 ```
 
 `npm run build` runs `cargo build --release` under the hood via the Tauri CLI. There's no installer-bundling step configured, so the output is a single binary you can run directly - the same thing the Releases page ships.
+
+See [[Contributing]] for pre-PR checks and where things live in the codebase.
+
+</details>
 
 ## Next
 
