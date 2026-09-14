@@ -1,36 +1,38 @@
-# Luma
+# LUMA
 
-One search. Every direction.
+**One search. Every direction.** A fast, open-source spotlight-style search launcher for Linux, macOS and Windows, built with [Tauri](https://tauri.app).
 
-Luma is a fast, open-source spotlight-style search launcher for Linux, macOS, and Windows, built with [Tauri](https://tauri.app). Type a plain query, or a `!bang` and a query to jump straight to one of 70+ search engines - Google, YouTube, GitHub, Wikipedia, Amazon, and plenty more - or to a file or app on your own machine with `!mypc` and `!open`.
+New to LUMA? Start with [Installation](Installation), then [Configuration](Configuration) once it's running.
 
 ## Wiki contents
 
-- [Installation](Installation) - grab a prebuilt binary or build from source
-- [Configuration](Configuration) - every `config.toml` field, explained
-- [Theming](Theming) - build and install your own CSS theme, or publish one to the marketplace
-- [Bangs and Search Engines](Bangs-and-Search-Engines) - the `!bang` system and how to add engines
-- [Logging and Diagnostics](Logging-and-Diagnostics) - the advanced logging system, log format, and debug console
-- [Community Translations](Community-Translations) - add a new language in one file
-- [Contributing](Contributing) - dev setup, pre-PR checks, and where things live
+- **[Installation](Installation)** — prebuilt binaries, first-run behavior, uninstalling, and building from source
+- **[Configuration](Configuration)** — every `config.toml` field, explained
+- **[Theming](Theming)** — the CSS variable reference, installing themes, and publishing to the marketplace
+- **[Bangs and Search Engines](Bangs-and-Search-Engines)** — the full built-in bang table and how to add your own
+- **[Logging and Diagnostics](Logging-and-Diagnostics)** — the advanced logging system, log format, and debug console
+- **[Community Translations](Community-Translations)** — add a new language in one file
+- **[Contributing](Contributing)** — dev setup, pre-PR checks, and where things live in the codebase
 
 ## At a glance
 
-- **Two ways to search** - a normal resizable window, or a floating spotlight opened with a global shortcut (`Alt+Space` by default, changeable in Settings)
-- **70+ built-in search engines**, each reachable by its own `!bang` (`!yt`, `!gh`, `!wiki`, ...) - only Google, MyPC, and Open show by default; the rest are one toggle away in Settings
-- **Results open however you like** - your default browser, or Luma's own built-in browser window
-- **Fully themeable** - CSS-variable themes, a one-click community marketplace, or drop in your own `theme.css`
-- **A real auto-updater** - Luma checks GitHub for a newer build and installs it itself, no separate download or installer to re-run
-- **Advanced logging and a live debug console** - off and fully inert by default; turn it on for a timestamped log of everything Luma does, both live in-app and in a rotating file on disk
-- **Localization** - the interface is available in English and Dutch, with live language switching and a community-editable locale file
-- **One binary, no installer** - every release is a single runnable executable per platform, nothing to install or uninstall
+- Plain queries search Google (the default engine) directly; a `!bang` and a query jumps straight to one of 70+ other engines
+- `!mypc` searches files on your own machine, `!open` launches an installed app by name — both work offline, no network request involved
+- Two windows: a normal resizable **main window**, and a frameless **spotlight** bar summoned anywhere with a keyboard shortcut (`Alt+Space` by default)
+- Themes switch instantly from Settings — pick one from the built-in marketplace with one click, or drop in your own `theme.css`
+- A built-in updater checks GitHub on launch and can install a new version itself
+- Advanced logging is off by default; turn it on for a live debug console plus a rotating log file
+- The interface is available in English and Dutch, with more languages just a locale file away
+- Every window shares one custom titlebar, so LUMA looks and installs the same way on every platform
 
 ## Quick links
 
 - [Download the latest release](../../releases)
-- [Browse the source](../..)
-- [Report a bug or request a feature](../../issues)
+- [Browse the source](../../)
+- [Report a bug](../../issues/new?template=bug_report.yml) or [request a feature](../../issues/new?template=feature_request.yml)
+- [Ask a question in Discussions](../../discussions)
+- [Submit a theme](../../issues/new?template=theme_submission.yml) to the marketplace
 
 ---
 
-Luma is MIT licensed. Found a mistake in these docs? Edit this page or [open an issue](../../issues).
+LUMA is [MIT licensed](../../blob/main/LICENSE) — do whatever you like with it, forks included.
