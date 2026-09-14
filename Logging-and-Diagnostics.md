@@ -29,9 +29,23 @@ Timestamp (UTC, ISO 8601), level (`INFO`/`WARN`/`ERROR`/`DEBUG`, padded to five 
 - **Reveal the log file** - Settings has a button that opens your file manager straight to `luma.log`, for when you need the full rotated history rather than just the last 2000 lines.
 - **Clear the log** - wipes the in-memory buffer (not the file on disk) so a fresh repro isn't buried in old noise.
 
+## What to look for
+
+If you're trying to narrow down a bug yourself before reporting it:
+
+- Turn logging on, reproduce the problem once, then immediately copy the log rather than digging through the file - the in-memory buffer is exactly what happened this session, with nothing older mixed in.
+- `ERROR` lines are almost always the direct cause; `WARN` lines nearby are often the actual root cause of an `ERROR` a moment later.
+- The timestamp lets you line the log up against what you were doing - useful if the bug only happens after a specific action, since you can find that action's moment and read forward from there.
+- The system/process panel is worth including even for a problem that looks purely visual (a theme rendering wrong, say) - the active theme and settings state it captures often turns out to matter.
+
 ## For contributors
 
+<details>
+<summary><b>Logging from code</b> (click to expand) - how the logging system is wired internally, for anyone working on Luma itself.</summary>
+
 Backend code logs through `crate::logging::{info, warn, error, debug}` (in `src-tauri/src/logging.rs`), which both prints to stderr unconditionally and, when `debug_logging` is on, pushes into the ring buffer, the live console (via a `luma://log` event), and the log file. Frontend code calls the `log_client_event` command, or the small wrapper `src/debug-log.js` exposes as `window.LumaDebugLog.record(level, message)` - that's what the `dlog()` helpers in `main.js`/`settings.js` call. See [Contributing](Contributing) for where everything else lives.
+
+</details>
 
 ## Next
 
