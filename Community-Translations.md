@@ -24,9 +24,19 @@ A few strings carry placeholders - keep these tokens in your translation, just m
 - **`{0}`, `{1}`, ...** - filled in with a value at runtime, e.g. `"Update failed: {0}"`.
 - **`{code}...{/code}`** - the wrapped text renders in a `<code>` span. Used for things like key names in the search hint: `"type {code}!bang{/code} before your search"`.
 
-## Contributing your translation back
+## Tips for translators
+
+- Check your translation in both the main window and the spotlight - the spotlight is narrower, so a string that wraps fine in the main window can crowd the smaller bar.
+- Keep placeholder tokens (`{0}`, `{code}...{/code}`) intact even if your language's grammar wants the surrounding words in a different order - move the token, don't drop or rewrite it.
+- If a string reads awkwardly out of context, look at where else it's used - the same key can appear in more than one place, so a translation that fits one spot should still make sense in the other.
+- It's fine to submit a partial translation. Untranslated keys fall back to English automatically (see above), so there's no requirement to finish every string before it's useful to someone.
+
+<details>
+<summary><b>Contributing your translation back</b> (click to expand) - for making your locale one of the built-in options everyone gets automatically.</summary>
 
 Once you're happy with it, you can add it to the repo itself so everyone gets it out of the box: put your file at `src-tauri/resources/locales/<locale-id>.json`, add its `(id, display_name)` entry to `BUILTIN_LOCALES` in `src-tauri/src/locales.rs`, and open a PR (see [Contributing](Contributing)). It'll need a rebuild to test that part, since built-in locales are compiled into the binary - but the translation work itself is done entirely by editing a JSON file, same as testing it locally.
+
+</details>
 
 ## Next
 
