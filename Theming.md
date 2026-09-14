@@ -24,11 +24,11 @@ my-theme/
 }
 ```
 
-`id` is what you set `appearance.theme` to in `config.toml` (see [[Configuration]]) - make it a unique, filesystem-safe slug.
+`id` is what you set `appearance.theme` to in `config.toml` (see [Configuration](Configuration)) - make it a unique, filesystem-safe slug.
 
 ## Starting from the default theme
 
-Copy [`src-tauri/resources/themes/luma-default/`](https://github.com/LegacyHeaven/luma/tree/main/src-tauri/resources/themes/luma-default) as a starting point. Its `theme.css` defines every custom property Luma's markup relies on:
+Copy `src-tauri/resources/themes/luma-default/` as a starting point. Its `theme.css` defines every custom property Luma's markup relies on:
 
 ```css
 :root {
@@ -52,6 +52,10 @@ Two ways:
 
 - **From the marketplace** - Settings → Appearance → Theme marketplace shows community themes with live color previews. Click one to install, no restart needed - it shows up in the theme picker right above it like any other theme.
 - **By hand** - drop the folder into `<config dir>/themes/` (Settings → "Open themes folder" takes you straight there), or paste a `theme.css` URL into the marketplace section's "Add theme by URL" box. Luma re-scans the themes folder each time Settings loads.
+
+## Uninstalling a theme
+
+Every non-built-in theme in the picker has a small remove button next to it, and marketplace themes you've already installed show an "Uninstall" button in the marketplace list itself - either one deletes that theme's folder from `<config dir>/themes/`. If the theme you're removing is the active one, Luma falls back to the default theme automatically. This only removes theme folders Luma manages; a theme you're actively editing by hand can still just be deleted directly from the themes folder.
 
 ## Custom CSS without a whole new theme
 
@@ -79,10 +83,10 @@ body.spotlight-mode .search-shell {
 
 ## Sharing a theme
 
-Add it to the in-app marketplace: put your theme's folder under `marketplace/themes/<your-id>/` in this repo, add an entry to `marketplace/index.json` pointing at its raw `theme.css`/`theme.json` URLs (see the existing entries for the shape), and open a PR (see [[Contributing]]). Once merged, it shows up for everyone under Settings → Appearance → Theme marketplace - no update needed.
+Add it to the in-app marketplace: put your theme's folder under `marketplace/themes/<your-id>/` in this repo, add an entry to `marketplace/index.json` pointing at its raw `theme.css`/`theme.json` URLs (see the existing entries for the shape), and open a PR (see [Contributing](Contributing)). Once merged, it shows up for everyone under Settings → Appearance → Theme marketplace - no update needed.
 
 You can also just share the folder as a GitHub Gist, or point people at the "Add theme by URL" box if you'd rather not go through the marketplace.
 
 ## Next
 
-- [[Configuration]] to set `appearance.theme` to your new theme's `id`
+- [Configuration](Configuration) to set `appearance.theme` to your new theme's id
