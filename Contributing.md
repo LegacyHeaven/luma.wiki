@@ -1,5 +1,7 @@
 # Contributing
 
+Thanks for considering it. This page is the dev-facing counterpart to the rest of the wiki - if you just want to use Luma, the other pages (starting with [Home](Home)) are what you want instead.
+
 ## Setup
 
 ```bash
@@ -18,7 +20,7 @@ cargo clippy --all-targets -- -D warnings
 cargo build --release
 ```
 
-CI runs the same three checks on every PR, plus a smoke test on the bang-parsing engine.
+CI (`.github/workflows/ci.yml`) runs the same checks on every push and PR to `main`, plus a smoke test on the bang-parsing engine - so a passing local run is a good predictor of a green PR.
 
 ## Where things live
 
@@ -44,12 +46,18 @@ Add an entry to `src-tauri/resources/engines.json` (see [Bangs and Search Engine
 
 ## Adding or changing a theme
 
-See [Theming](Theming) for the folder layout and the CSS variables Luma's markup relies on.
+See [Theming](Theming) for the folder layout and the CSS variables Luma's markup relies on. Small palette-only themes don't need a PR at all - the [theme submission issue form](../../issues/new?template=theme_submission.yml) is enough if you'd rather not touch git.
 
 ## Adding a translation
 
 See [Community Translations](Community-Translations) - it's a single JSON file, no code changes and no rebuild required to try it locally.
 
-## Reporting bugs
+## Reporting bugs and requesting features
 
-Open an issue. For anything platform-specific, mention your OS and whether you're on `system` or `builtin` browser mode.
+Use the issue templates rather than a blank issue where possible - they ask for the details that usually get requested anyway (OS, version, `browser_mode`, repro steps):
+
+- [Bug report](../../issues/new?template=bug_report.yml)
+- [Feature request](../../issues/new?template=feature_request.yml)
+- [Theme submission](../../issues/new?template=theme_submission.yml)
+
+For anything that isn't a concrete bug or a specific feature ask - an open-ended idea, a question about how something works - [Discussions](../../discussions) is a better fit than an issue.
