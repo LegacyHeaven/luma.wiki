@@ -80,6 +80,35 @@ The engine used when you type a plain query with no `!bang`. Must match a name i
 - `custom_engines` - your own engines, added from Settings' "Search engines" section - no rebuild required.
 - `custom_apps` - apps you pointed `!open` at by hand after it couldn't find them on its own. See [Bangs and Search Engines](Bangs-and-Search-Engines).
 
+## Recipes
+
+A few combinations of the settings above, for common preferences:
+
+**Minimal, no branding, no animation** - a plain search bar with nothing extra:
+```toml
+show_spotlight_branding = false
+disable_animations = true
+```
+
+**Stays open until dismissed** - useful if you tend to alt-tab mid-search:
+```toml
+close_spotlight_on_blur = false
+```
+
+**Keyboard-only, narrow spotlight, centered near the top:**
+```toml
+spotlight_width = 480
+spotlight_position = "top-center"
+```
+
+**Everything visible, `builtin` browser so results never leave Luma:**
+```toml
+browser_mode = "builtin"
+main_window_size = "roomy"
+```
+
+All of these are also reachable from Settings directly - editing `config.toml` by hand is never required, just sometimes faster if you're changing several fields at once.
+
 ## Next
 
 - [Theming](Theming) to restyle the app
