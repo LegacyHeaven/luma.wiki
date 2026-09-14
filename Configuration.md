@@ -15,6 +15,7 @@ Edit it directly, or use the in-app Settings window (from the tray menu, or the 
 shortcut = "Alt+Space"           # global hotkey that toggles the spotlight
 browser_mode = "system"          # "system" or "builtin"
 default_engine = "Google"        # used when no !bang is typed
+locale = "en"                    # "en", "nl", or any locale file you drop in
 start_at_login = false
 close_spotlight_on_blur = true
 debug_logging = false
@@ -39,7 +40,7 @@ custom_apps = []
 
 ## `shortcut`
 
-Any combination `tauri-plugin-global-shortcut` accepts: modifiers (`Control`/`Ctrl`, `Alt`/`Option`, `Shift`, `Super`/`Cmd`/`Command`, or the cross-platform `CommandOrControl`) joined with `+`, ending in one key (a letter, digit, `Space`, `F1`-`F24`, arrow keys, etc). Examples: `Alt+Space`, `CommandOrControl+Shift+K`, `Super+Space`.
+Any combination [tauri-plugin-global-shortcut](https://github.com/tauri-apps/plugins-workspace) accepts: modifiers (`Control`/`Ctrl`, `Alt`/`Option`, `Shift`, `Super`/`Cmd`/`Command`, or the cross-platform `CommandOrControl`) joined with `+`, ending in one key (a letter, digit, `Space`, `F1`-`F24`, arrow keys, etc). Examples: `Alt+Space`, `CommandOrControl+Shift+K`, `Super+Space`.
 
 The Settings window's shortcut field records this for you - click it and press your combo.
 
@@ -48,20 +49,24 @@ The Settings window's shortcut field records this for you - click it and press y
 - `"system"` (default) - search results open in your default OS browser, same as clicking a normal link.
 - `"builtin"` - results open in Luma's own webview window instead, with a minimal back/forward/reload bar. This uses the OS's native webview (WebView2 on Windows, WKWebView on macOS, WebKitGTK on Linux) rather than a bundled browser engine.
 
+## `locale`
+
+Which translation Luma's interface uses. Ships with `"en"` and `"nl"`; switch it live from Settings' Language section, no restart needed. See [Community Translations](Community-Translations) for how to add another one.
+
 ## `close_spotlight_on_blur`
 
 When `true` (default), clicking away from the spotlight or switching apps hides it automatically, like macOS Spotlight. Set `false` if you'd rather it stay open until you press the shortcut again or hit `Esc`.
 
 ## Other `[general]` flags
 
-- `debug_logging` - keeps the Settings page's debug console (hold `Shift+L` to reveal it) open on future launches. The log itself is always collected either way.
+- `debug_logging` - the master switch for Luma's advanced logging system. Off (default), nothing is recorded anywhere - not the in-app debug console, not the log file on disk, not even in memory. Turn it on and Luma starts keeping a detailed, timestamped log of what it does, both live in the Settings page's debug console (hold `Shift+L` to reveal it) and in a rotating file on disk. See [Logging and Diagnostics](Logging-and-Diagnostics) for the full format and what gets logged.
 - `check_for_updates` - silently checks GitHub Releases on launch and shows an "Update available" banner. Settings' "Check for updates" button works regardless of this setting.
 - `show_spotlight_branding` - shows a small "LUMA." wordmark above the spotlight bar.
 - `disable_animations` - turns off the spotlight and main-window entrance animation.
 
 ## `default_engine`
 
-The engine used when you type a plain query with no `!bang`. Must match a `name` in the engine list - see [[Bangs and Search Engines]].
+The engine used when you type a plain query with no `!bang`. Must match a name in the engine list - see [Bangs and Search Engines](Bangs-and-Search-Engines).
 
 ## Window settings
 
@@ -71,11 +76,12 @@ The engine used when you type a plain query with no `!bang`. Must match a `name`
 
 ## `[search]`: engines and apps
 
-- `enabled_builtin_engines` - which of the built-in catalog show up in the engine picker and respond to their `!bang`. Google, MyPC, and Open are on by default; everything else in `engines.json` can be turned on from Settings' "More search engines" list. See [[Bangs and Search Engines]].
+- `enabled_builtin_engines` - which of the built-in catalog show up in the engine picker and respond to their `!bang`. Google, MyPC, and Open are on by default; everything else in `engines.json` can be turned on from Settings' "More search engines" list. See [Bangs and Search Engines](Bangs-and-Search-Engines).
 - `custom_engines` - your own engines, added from Settings' "Search engines" section - no rebuild required.
-- `custom_apps` - apps you pointed `!open` at by hand after it couldn't find them on its own. See [[Bangs and Search Engines]].
+- `custom_apps` - apps you pointed `!open` at by hand after it couldn't find them on its own. See [Bangs and Search Engines](Bangs-and-Search-Engines).
 
 ## Next
 
-- [[Theming]] to restyle the app
-- [[Bangs and Search Engines]] for the full engine list and schema
+- [Theming](Theming) to restyle the app
+- [Bangs and Search Engines](Bangs-and-Search-Engines) for the full engine list and schema
+- [Logging and Diagnostics](Logging-and-Diagnostics) for what `debug_logging` actually does
