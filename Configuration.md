@@ -8,7 +8,7 @@ Luma is configured through `config.toml` in the OS-standard app-config directory
 | macOS | `~/Library/Application Support/dev.luma.app/config.toml` |
 | Windows | `%APPDATA%\dev.luma.app\config.toml` |
 
-Edit it directly, or use the in-app Settings window (from the tray menu, or the link in the top-left of the main window) - both read and write the same file, and changes apply immediately, no restart needed.
+Edit it directly, or use the in-app Settings window (from the tray menu, or the link in the top-left of the main window) - both read and write the same file, and changes apply immediately, no restart needed (Settings broadcasts a change to any other open Luma window the moment you save one - see the [Developer Guide](Contributing#how-settings-apply-without-a-restart) if you're curious how). `main_window_size` is the one exception - it only takes effect the next time the main window opens, since a window can't resize itself the instant its config changes.
 
 ```toml
 [general]
@@ -30,7 +30,7 @@ custom_css = ""                  # extra CSS appended after the theme
 [window]
 spotlight_width = 640
 spotlight_position = "center"    # "top-center", "center", or "custom"
-main_window_size = "default"     # "compact", "default", or "roomy"
+main_window_size = "roomy"       # "compact", "default" (labeled "Standard" in Settings), or "roomy" - "roomy" is the default
 
 [search]
 enabled_builtin_engines = ["Google", "MyPC", "Open"]
@@ -72,7 +72,15 @@ The engine used when you type a plain query with no `!bang`. Must match a name i
 
 - `spotlight_width` is in pixels - the visible width of the pill itself (the window itself is somewhat wider, to leave room for the pill's glow).
 - `spotlight_position` is `"center"` (default), `"top-center"` (near the top of the screen), or `"custom"` - a point you clicked with Settings' "Pick position" overlay, stored in `spotlight_custom_x`/`spotlight_custom_y` as a fraction of your screen so it survives a resolution change.
-- `main_window_size` is `"compact"`, `"default"`, or `"roomy"`.
+- `main_window_size` picks the main window's dimensions, applied the next time it opens:
+
+  | Value | Settings label | Size |
+  |---|---|---|
+  | `"compact"` | Compact | 620×460 |
+  | `"default"` | Standard | 900×640 |
+  | `"roomy"` | Roomy (default) | 1125×800 |
+
+  The config value `"default"` is a legacy name kept for backward compatibility with existing config files - it's shown as "Standard" in Settings since "Roomy" became the actual default. Changing it takes effect the next time the main window opens (not the spotlight, which always sizes itself from `spotlight_width`).
 
 ## `[search]`: engines and apps
 
@@ -107,6 +115,12 @@ browser_mode = "builtin"
 main_window_size = "roomy"
 ```
 
+**Smallest footprint, launcher-only feel** - if you mostly live in the spotlight and rarely open the main window:
+```toml
+main_window_size = "compact"
+close_spotlight_on_blur = true
+```
+
 All of these are also reachable from Settings directly - editing `config.toml` by hand is never required, just sometimes faster if you're changing several fields at once.
 
 ## Next
@@ -114,3 +128,4 @@ All of these are also reachable from Settings directly - editing `config.toml` b
 - [Theming](Theming) to restyle the app
 - [Bangs and Search Engines](Bangs-and-Search-Engines) for the full engine list and schema
 - [Logging and Diagnostics](Logging-and-Diagnostics) for what `debug_logging` actually does
+- [Contributing / Developer Guide](Contributing) if you're wondering how any of this is wired up internally
