@@ -40,14 +40,9 @@ If you're trying to narrow down a bug yourself before reporting it:
 
 ## For contributors
 
-<details>
-<summary><b>Logging from code</b> (click to expand) - how the logging system is wired internally, for anyone working on Luma itself.</summary>
-
-Backend code logs through `crate::logging::{info, warn, error, debug}` (in `src-tauri/src/logging.rs`), which both prints to stderr unconditionally and, when `debug_logging` is on, pushes into the ring buffer, the live console (via a `luma://log` event), and the log file. Frontend code calls the `log_client_event` command, or the small wrapper `src/debug-log.js` exposes as `window.LumaDebugLog.record(level, message)` - that's what the `dlog()` helpers in `main.js`/`settings.js` call. See [Contributing](Contributing) for where everything else lives.
-
-</details>
+Logging from your own code, or working on the logging system itself? See the [Developer Guide's logging section](Contributing#logging-from-code).
 
 ## Next
 
 - [Configuration](Configuration) for the `debug_logging` flag and the config directory paths
-- [Contributing](Contributing) for the source layout
+- [Contributing / Developer Guide](Contributing) for the source layout
