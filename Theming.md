@@ -117,19 +117,11 @@ body.spotlight-mode .search-shell {
 
 `.search-shell` wraps the engine selector and search box - it's what should look like a floating panel.
 
-<details>
-<summary><b>Sharing a theme with the marketplace</b> (click to expand) - for contributors who want their theme available to everyone with one click, not just people who paste a URL.</summary>
-
-Add it to the in-app marketplace: put your theme's folder under `marketplace/themes/<your-id>/` in this repo, add an entry to `marketplace/index.json` pointing at its raw `theme.css`/`theme.json` URLs (see the existing entries for the shape), and open a PR (see [Contributing](Contributing)).
-
-Prefer not to deal with git and a PR? Open a [theme submission issue](../../issues/new?template=theme_submission.yml) instead - fill in the form with a link to your `theme.css` (a Gist works fine) and it'll get added for you.
-
-Once merged, your theme shows up for everyone under Settings → Appearance → Theme marketplace - no update needed.
-
-</details>
+Want your theme in the in-app marketplace instead of just a URL people paste in? See the [Developer Guide's publishing section](Contributing#publishing-a-theme-to-the-marketplace).
 
 You can also just share the folder as a GitHub Gist, or point people at the "Add theme by URL" box if you'd rather not go through the marketplace at all.
 
 ## Next
 
 - [Configuration](Configuration) to set `appearance.theme` to your new theme's id
+- [Contributing / Developer Guide](Contributing) if you're building a theme for the marketplace, not just yourself
