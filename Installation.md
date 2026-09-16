@@ -46,28 +46,7 @@ To uninstall on Windows or Linux, delete the installed copy (`%LOCALAPPDATA%\Lum
 
 **You want to move Luma to a different folder.** There's no supported "move" - uninstall (above) and then run a freshly downloaded binary from the location you want; it will reinstall itself there.
 
-<details>
-<summary><b>Building from source</b> (click to expand) - for contributors and anyone who wants to build it themselves instead of using a prebuilt binary.</summary>
-
-You'll need:
-
-- [Rust](https://rustup.rs) (stable)
-- Node.js 18+ (only used to run the Tauri CLI - the app itself has no JS runtime dependency)
-- On Linux, the platform packages from Tauri's [prerequisites guide](https://tauri.app/start/prerequisites/): `libwebkit2gtk-4.1-dev`, `libgtk-3-dev`, `libayatana-appindicator3-dev`, `librsvg2-dev`, `build-essential`
-
-```bash
-git clone https://github.com/LegacyHeaven/luma.git
-cd luma
-npm install
-npm run dev     # run with hot reload
-npm run build   # produce a release binary at src-tauri/target/release/luma
-```
-
-`npm run build` runs `cargo build --release` under the hood via the Tauri CLI. There's no installer-bundling step configured, so the output is a single binary you can run directly - the same thing the Releases page ships.
-
-See [[Contributing]] for pre-PR checks and where things live in the codebase.
-
-</details>
+Want to build it yourself instead of using a prebuilt binary? See the [Developer Guide's dev environment setup](Contributing#dev-environment-setup).
 
 ## Next
 
