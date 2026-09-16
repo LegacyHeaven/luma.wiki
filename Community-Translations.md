@@ -31,14 +31,9 @@ A few strings carry placeholders - keep these tokens in your translation, just m
 - If a string reads awkwardly out of context, look at where else it's used - the same key can appear in more than one place, so a translation that fits one spot should still make sense in the other.
 - It's fine to submit a partial translation. Untranslated keys fall back to English automatically (see above), so there's no requirement to finish every string before it's useful to someone.
 
-<details>
-<summary><b>Contributing your translation back</b> (click to expand) - for making your locale one of the built-in options everyone gets automatically.</summary>
-
-Once you're happy with it, you can add it to the repo itself so everyone gets it out of the box: put your file at `src-tauri/resources/locales/<locale-id>.json`, add its `(id, display_name)` entry to `BUILTIN_LOCALES` in `src-tauri/src/locales.rs`, and open a PR (see [Contributing](Contributing)). It'll need a rebuild to test that part, since built-in locales are compiled into the binary - but the translation work itself is done entirely by editing a JSON file, same as testing it locally.
-
-</details>
+Want your translation to be one of the built-in options everyone gets automatically, instead of a file people drop in by hand? See the [Developer Guide's translation section](Contributing#contributing-a-translation-back) - it also covers exactly how the English-fallback merge works, if you're curious why a partial translation never breaks.
 
 ## Next
 
 - [Configuration](Configuration) for the `locale` config field and config directory paths
-- [Contributing](Contributing) for how to open a PR
+- [Contributing / Developer Guide](Contributing) for how to open a PR
