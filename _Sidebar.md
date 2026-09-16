@@ -4,8 +4,12 @@
 - [[Installation]]
 - [[Configuration]]
 - [[Theming]]
-- [[Bangs and Search Engines]]
-- [[Contributing]]
+- [[Bangs and Search Engines|Bangs-and-Search-Engines]]
+- [[Logging and Diagnostics|Logging-and-Diagnostics]]
+- [[Community Translations|Community-Translations]]
+
+**For developers**
+- [[Developer Guide|Contributing]]
 
 ---
 
