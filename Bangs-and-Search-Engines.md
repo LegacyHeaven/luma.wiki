@@ -146,29 +146,6 @@ These are marked `"local": true` in `engines.json` and never appear in the "pick
 | `!coursera` | Coursera |
 | `!lyrics` | Genius |
 
-## Engine object shape
-
-```json
-{
-  "name": "YouTube",
-  "action": "https://www.youtube.com/results",
-  "param": "search_query",
-  "bang": "yt",
-  "placeholder": "search videos"
-}
-```
-
-| Field | Required | Meaning |
-|---|---|---|
-| `name` | yes | Display name, and the key used for `default_engine` and `enabled_builtin_engines`. |
-| `action` | yes | Base URL. Empty for a local engine. |
-| `param` | for normal engines | The query-string key the search term goes into, e.g. `?q=`. |
-| `custom` | for URL-concatenation engines | `true` means the (URL-encoded) query is appended directly to `action` instead of a `key=value` pair - used for sites like Spotify/Perplexity/Giphy whose search URLs are just `https://example.com/search/<term>`. |
-| `bang` | yes | The word after `!`, e.g. `yt` for `!yt`. Case-insensitive, no leading `!`. |
-| `extra` | no | Extra fixed query params always sent, e.g. arXiv's `searchtype=all`. |
-| `local` | no | `true` for an engine that hands off to the OS instead of resolving to a URL - see above. |
-| `placeholder` | no | Input placeholder shown while that engine is selected. |
-
 ## Adding your own engine
 
 Settings' "Search engines" section adds one at runtime - name, a search URL with `%s` where the query goes, and a bang - no rebuild needed. It's saved to `config.toml` under `[search] custom_engines` (see [Configuration](Configuration)).
@@ -177,14 +154,9 @@ Settings' "Search engines" section adds one at runtime - name, a search URL with
 
 If two engines claim the same bang, the one registered later wins. Pick something that doesn't collide with a built-in bang unless you're intentionally overriding it - Settings' "Add engine" form checks for this and refuses a colliding bang.
 
-<details>
-<summary><b>Adding to the built-in catalog</b> (click to expand) - for contributors; end users should use Settings' "Search engines" section above instead.</summary>
-
-Adding to the built-in catalog itself instead of a per-install custom engine means editing `src-tauri/resources/engines.json` and rebuilding, since that list is compiled straight into the binary. Follow the same object shape documented above, pick a bang that doesn't collide with an existing one, and open a PR - see [Contributing](Contributing).
-
-</details>
+Want to add one to the built-in catalog instead (so it ships for everyone, not just your install)? That needs a rebuild - see the [Developer Guide's engine section](Contributing#adding-a-search-engine), which also covers the engine object's JSON shape and the `template`/`custom`/`param` distinction.
 
 ## Next
 
 - [Configuration](Configuration) to set your `default_engine` and enabled engines
-- [Contributing](Contributing) to open a PR adding a built-in engine
+- [Contributing / Developer Guide](Contributing) to open a PR adding a built-in engine
