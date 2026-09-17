@@ -2,6 +2,17 @@
 
 Luma's look is entirely CSS-variable driven.
 
+### Contents
+
+- [A theme is a folder with two files](#a-theme-is-a-folder-with-two-files)
+- [Starting from the default theme](#starting-from-the-default-theme)
+- [Built-in marketplace themes](#built-in-marketplace-themes)
+- [Installing a theme](#installing-a-theme)
+- [Uninstalling a theme](#uninstalling-a-theme)
+- [Custom CSS without a whole new theme](#custom-css-without-a-whole-new-theme)
+- [Spotlight mode](#spotlight-mode)
+- [Next](#next)
+
 ## A theme is a folder with two files
 
 ```
