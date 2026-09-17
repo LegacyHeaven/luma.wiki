@@ -7,6 +7,15 @@ Luma resolves search input two ways:
 
 The parsing logic lives in one place, `src/vendor/engine/bangdeck.js`, and the built-in engine list is `src-tauri/resources/engines.json`.
 
+### Contents
+
+- [The default engine list is short on purpose](#the-default-engine-list-is-short-on-purpose)
+- [`!mypc` and `!open`: local engines](#mypc-and-open-local-engines)
+- [The full built-in catalog](#the-full-built-in-catalog)
+- [Adding your own engine](#adding-your-own-engine)
+- [Bang collisions](#bang-collisions)
+- [Next](#next)
+
 ## The default engine list is short on purpose
 
 A fresh install only shows Google, MyPC, and Open in the picker - the rest of the catalog is there but dormant, so the picker isn't overwhelming out of the box. Turn any of them back on from Settings' "More search engines" list; once enabled, both the picker entry and its `!bang` work.
