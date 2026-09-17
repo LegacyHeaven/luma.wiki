@@ -8,6 +8,19 @@ Luma is configured through `config.toml` in the OS-standard app-config directory
 | macOS | `~/Library/Application Support/dev.luma.app/config.toml` |
 | Windows | `%APPDATA%\dev.luma.app\config.toml` |
 
+### Contents
+
+- [`shortcut`](#shortcut)
+- [`browser_mode`](#browser_mode)
+- [`locale`](#locale)
+- [`close_spotlight_on_blur`](#close_spotlight_on_blur)
+- [Other `[general]` flags](#other-general-flags)
+- [`default_engine`](#default_engine)
+- [Window settings](#window-settings)
+- [`[search]`: engines and apps](#search-engines-and-apps)
+- [Recipes](#recipes)
+- [Next](#next)
+
 Edit it directly, or use the in-app Settings window (from the tray menu, or the link in the top-left of the main window) - both read and write the same file, and changes apply immediately, no restart needed (Settings broadcasts a change to any other open Luma window the moment you save one - see the [Developer Guide](Contributing#how-settings-apply-without-a-restart) if you're curious how). `main_window_size` is the one exception - it only takes effect the next time the main window opens, since a window can't resize itself the instant its config changes.
 
 ```toml
