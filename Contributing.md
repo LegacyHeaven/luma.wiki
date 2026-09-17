@@ -2,6 +2,22 @@
 
 This is Luma's developer hub - dev environment setup, where everything lives in the codebase, and a deep-dive into each system for anyone extending Luma itself. If you just want to *use* Luma, the rest of the wiki (starting with [Home](Home)) is what you want instead; every other page links back here for the one or two things that need a rebuild or a PR.
 
+### Contents
+
+- [Dev environment setup](#dev-environment-setup)
+- [Before opening a PR](#before-opening-a-pr)
+- [Where things live](#where-things-live)
+- [How settings apply without a restart](#how-settings-apply-without-a-restart)
+- [Adding a search engine](#adding-a-search-engine)
+- [Publishing a theme to the marketplace](#publishing-a-theme-to-the-marketplace)
+- [Publishing a plugin to the marketplace](#publishing-a-plugin-to-the-marketplace)
+- [Contributing a translation back](#contributing-a-translation-back)
+- [Logging from code](#logging-from-code)
+- [How the first-run install step works](#how-the-first-run-install-step-works)
+- [How releases and the in-app updater work](#how-releases-and-the-in-app-updater-work)
+- [Marketplace internals](#marketplace-internals)
+- [Reporting bugs and requesting features](#reporting-bugs-and-requesting-features)
+
 ## Dev environment setup
 
 You'll need:
