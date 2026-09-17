@@ -2,6 +2,14 @@
 
 Luma's interface is fully translatable. It ships with English and Dutch, and adding another language is one JSON file - no code changes, no rebuild.
 
+### Contents
+
+- [Where locale files live](#where-locale-files-live)
+- [Making a translation](#making-a-translation)
+- [Two special string formats](#two-special-string-formats)
+- [Tips for translators](#tips-for-translators)
+- [Next](#next)
+
 ## Where locale files live
 
 The first time Luma runs, it seeds `<config dir>/locales/` with a copy of every built-in locale (see [Configuration](Configuration) for where `<config dir>` is on your platform). Each file is `<locale-id>.json` - a flat object of `"key": "translated string"` pairs, one per UI string.
