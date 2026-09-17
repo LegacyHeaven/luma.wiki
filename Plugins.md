@@ -2,6 +2,16 @@
 
 Plugins add quick-answer bangs - type `@time`, get the time back, no page load. They sit next to search engines: a bang, but one that runs a small piece of JS instead of building a search URL.
 
+### Contents
+
+- [A plugin is a folder with two files](#a-plugin-is-a-folder-with-two-files)
+- [The built-in example: Time & Date](#the-built-in-example-time--date)
+- [How a plugin bang is triggered](#how-a-plugin-bang-is-triggered)
+- [Installing a plugin](#installing-a-plugin)
+- [Enabling, disabling, and uninstalling](#enabling-disabling-and-uninstalling)
+- [A word on the sandbox - there isn't one](#a-word-on-the-sandbox---there-isnt-one)
+- [Next](#next)
+
 ## A plugin is a folder with two files
 
 ```
