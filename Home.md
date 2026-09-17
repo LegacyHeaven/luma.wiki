@@ -4,6 +4,13 @@
 
 New to LUMA? Start with [Installation](Installation), then [Configuration](Configuration) once it's running.
 
+### Contents
+
+- [Using LUMA](#using-luma)
+- [Building or extending LUMA](#building-or-extending-luma)
+- [At a glance](#at-a-glance)
+- [Quick links](#quick-links)
+
 ## Using LUMA
 
 - **[Installation](Installation)** — prebuilt binaries, first-run behavior, uninstalling, and troubleshooting
