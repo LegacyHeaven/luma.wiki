@@ -2,6 +2,15 @@
 
 Luma has an advanced logging system for tracking down bugs - off and completely inert by default, so it costs nothing until you need it.
 
+### Contents
+
+- [Turning it on](#turning-it-on)
+- [What you get once it's on](#what-you-get-once-its-on)
+- [Using it for a bug report](#using-it-for-a-bug-report)
+- [What to look for](#what-to-look-for)
+- [For contributors](#for-contributors)
+- [Next](#next)
+
 ## Turning it on
 
 Set `debug_logging = true` in `config.toml` (see [Configuration](Configuration)), or hold `Shift+L` on the Settings page to reveal a hidden debug section with a toggle. Either way it applies immediately, no restart.
