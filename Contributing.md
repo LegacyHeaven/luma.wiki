@@ -135,6 +135,16 @@ Prefer not to deal with git and a PR? Open a [theme submission issue](../../issu
 
 Once merged, your theme shows up for everyone under Settings → Appearance → Theme marketplace - no update needed, since `fetch_marketplace_index()` (`marketplace.rs`) does a plain, uncached `GET` of `marketplace/index.json` from `raw.githubusercontent.com` every time Settings loads the Appearance tab, switches marketplace page, or you click Prev/Next.
 
+## Publishing a plugin to the marketplace
+
+See [[Plugins]] for the folder layout (`plugin.json` + `plugin.js`) and the `LumaPlugin.register({ handle })` contract every plugin implements. To get a plugin into the in-app marketplace:
+
+1. Put the plugin's `plugin.js` (and, optionally, `plugin.json`) somewhere with a stable raw URL - either under `marketplace/plugins/<your-id>/` in this repo, or hosted elsewhere (a Gist works).
+2. Add an entry to `marketplace/plugins/index.json` (`id`, `name`, `author`, `description`, `js_url`, and optionally `json_url` if you're not bundling the manifest into the JS itself) pointing at the raw URL(s).
+3. Open a PR.
+
+`marketplace/plugins/index.json` ships empty (`[]`) as of this writing - no third-party plugins have been submitted yet, deliberately, since plugin execution isn't sandboxed (see [[Plugins]]'s "there isn't one" section) and nothing here has been reviewed for that yet. `fetch_plugin_marketplace_index()` (`plugins.rs`) fetches it fresh from `raw.githubusercontent.com` every time Settings loads the Plugin marketplace section, the same uncached-`GET`-per-load pattern the theme marketplace uses.
+
 ### A gotcha worth knowing before you edit `index.json`
 
 The marketplace catalog (`marketplace/index.json`) and each theme's own `marketplace/themes/<id>/theme.json` are **two separate copies of the same metadata** (name, author, id) - nothing keeps them in sync automatically. If you rename a theme or change its author, you have to edit both files, in the same PR. The in-app marketplace grid renders from `index.json` alone; a mismatched `theme.json` only matters if someone installs the theme and later inspects the local copy. Editing only one of the two is exactly the kind of change that looks committed and correct in the file you touched, while the marketplace keeps showing the old value indefinitely - it isn't a caching bug, there's no cache in this path at all, just a second data source nobody updated.
