@@ -10,7 +10,7 @@ The parsing logic lives in one place, `src/vendor/engine/bangdeck.js`, and the b
 ### Contents
 
 - [The default engine list is short on purpose](#the-default-engine-list-is-short-on-purpose)
-- [`!mypc` and `!open`: local engines](#mypc-and-open-local-engines)
+- [`!local` and `!open`: OS integration engines](#local-and-open-os-integration-engines)
 - [The full built-in catalog](#the-full-built-in-catalog)
 - [Adding your own engine](#adding-your-own-engine)
 - [Bang collisions](#bang-collisions)
@@ -18,20 +18,33 @@ The parsing logic lives in one place, `src/vendor/engine/bangdeck.js`, and the b
 
 ## The default engine list is short on purpose
 
-A fresh install only shows Google, MyPC, and Open in the picker - the rest of the catalog is there but dormant, so the picker isn't overwhelming out of the box. Turn any of them back on from Settings' "More search engines" list; once enabled, both the picker entry and its `!bang` work.
+A fresh install only shows Google, Local, and Open in the picker - the rest of the catalog is there but dormant, so the picker isn't overwhelming out of the box. Turn any of them back on from Settings' "More search engines" list; once enabled, both the picker entry and its `!bang` work.
 
-## `!mypc` and `!open`: local engines
+## `!local` and `!open`: OS integration engines
 
-Two entries in the catalog don't search the web - they hand off to your OS instead:
+Two entries in the catalog don't search the web - they hand off to your OS instead. Both are marked `"local": true` in `engines.json` and never appear in the "pick your default engine" dropdown, since there's no URL for a plain-query fallback to use.
 
-- `!mypc <query>` - your platform's own file search: Windows Search (`search-ms:`), Spotlight (`mdfind`) on macOS, or a filesystem search on Linux.
-- `!open <name>` - launches an installed app by name (Windows Start Menu, macOS `open -a`, a Linux `.desktop` lookup). If it can't find a match, it opens a native file picker so you can point at the app yourself - that choice is saved under Settings' "Custom selected apps," so the same `!open <name>` launches it directly from then on.
+### `!local <query>` - search your files
 
-These are marked `"local": true` in `engines.json` and never appear in the "pick your default engine" dropdown, since there's no URL for a plain-query fallback to use.
+Hands the query to your platform's own file search, scoped to your home folder:
+
+- **Windows** - opens Windows Search via a `search-ms:` URI (`crumb=location:<home>`), so results show in the normal Windows Search UI.
+- **macOS** - runs `mdfind -onlyin ~` (Spotlight's indexer, restricted to your home folder) and reveals the best match in Finder.
+- **Linux** - runs `find ~ -iname *query*` and opens the best match with `xdg-open`.
+
+### `!open <name>` - launch an installed app
+
+Looks the name up against real app inventories per OS, not just a fixed list:
+
+- **Windows** - first walks both Start Menu shortcut folders (`%ProgramData%` and `%AppData%`, recursively) for a matching `.lnk` file; if nothing matches, it falls back to `Get-StartApps` (covers Store/UWP apps that have no desktop shortcut) and launches via `shell:appsfolder`.
+- **macOS** - hands the name straight to `open -a`, which searches `/Applications`, `~/Applications`, and the rest of macOS's standard app locations itself.
+- **Linux** - scans `.desktop` files across `/usr/share/applications`, `/usr/local/share/applications`, Snap's and Flatpak's (system and user) application dirs, and `~/.local/share/applications`, matching on the `Name=` field and launching via its `Exec=` line.
+
+If nothing matches on any platform, `!open` falls back to a native file picker so you can point at the app yourself - that choice is saved under Settings' "Custom selected apps," so the same `!open <name>` launches it directly from then on.
 
 ## The full built-in catalog
 
-74 entries total - the 72 web engines below, plus `!mypc` and `!open` above. All of them are togglable individually from Settings' "More search engines" list.
+74 entries total - the 72 web engines below, plus `!local` and `!open` above. All of them are togglable individually from Settings' "More search engines" list.
 
 ### Search
 
