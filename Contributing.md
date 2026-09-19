@@ -111,7 +111,7 @@ There are two very different things this can mean, and the wiki splits them for 
 | `custom` | for URL-concatenation engines | `true` means the (URL-encoded) query is appended directly to `action` instead of a `key=value` pair - used for sites like Spotify/Perplexity/Giphy whose search URLs are just `https://example.com/search/<term>`. |
 | `bang` | yes | The word after `!`, e.g. `yt` for `!yt`. Case-insensitive, no leading `!`. |
 | `extra` | no | Extra fixed query params always sent, e.g. arXiv's `searchtype=all`. |
-| `local` | no | `true` for an engine that hands off to the OS instead of resolving to a URL (`!mypc`, `!open`). |
+| `local` | no | `true` for an engine that hands off to the OS instead of resolving to a URL (`!local`, `!open`). |
 | `placeholder` | no | Input placeholder shown while that engine is selected. |
 
 ### A third shape you won't find in `engines.json`: `template`
