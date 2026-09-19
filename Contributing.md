@@ -59,6 +59,7 @@ CI (`.github/workflows/ci.yml`) runs the same checks on every push and PR to `ma
 | In-app updater (manifest fetch, download, checksum, swap-and-relaunch) | `src-tauri/src/updater.rs` |
 | Theme marketplace client (fetch index, install/uninstall from a URL) | `src-tauri/src/marketplace.rs` |
 | Built-in vs. on-disk theme resolution, `get_theme_css` | `src-tauri/src/themes.rs` |
+| Plugin marketplace client (fetch index, install/uninstall from a URL) | `src-tauri/src/plugins.rs` |
 | Locale loading, English-fallback merge | `src-tauri/src/locales.rs` |
 | Advanced logging (ring buffer, log file, live process info) | `src-tauri/src/logging.rs` |
 | Global shortcut (de)registration | `src-tauri/src/shortcuts.rs` |
@@ -159,7 +160,7 @@ See [[Plugins]] for the folder layout (`plugin.json` + `plugin.js`) and the `Lum
 2. Add an entry to `marketplace/plugins/index.json` (`id`, `name`, `author`, `description`, `js_url`, and optionally `json_url` if you're not bundling the manifest into the JS itself) pointing at the raw URL(s).
 3. Open a PR.
 
-`marketplace/plugins/index.json` ships empty (`[]`) as of this writing - no third-party plugins have been submitted yet, deliberately, since plugin execution isn't sandboxed (see [[Plugins]]'s "there isn't one" section) and nothing here has been reviewed for that yet. `fetch_plugin_marketplace_index()` (`plugins.rs`) fetches it fresh from `raw.githubusercontent.com` every time Settings loads the Plugin marketplace section, the same uncached-`GET`-per-load pattern the theme marketplace uses.
+`marketplace/plugins/index.json` currently lists Luma's own Time & Date plugin only - no third-party plugin has been submitted yet, deliberately, since plugin execution isn't sandboxed (see [[Plugins]]'s "there isn't one" section) and nothing here has been reviewed for that yet. `fetch_plugin_marketplace_index()` (`plugins.rs`) fetches it fresh from `raw.githubusercontent.com` every time Settings loads the Plugin marketplace section, the same uncached-`GET`-per-load pattern the theme marketplace uses.
 
 ### A gotcha worth knowing before you edit `index.json`
 
