@@ -46,7 +46,7 @@ spotlight_position = "center"    # "top-center", "center", or "custom"
 main_window_size = "roomy"       # "compact", "default" (labeled "Standard" in Settings), or "roomy" - "roomy" is the default
 
 [search]
-enabled_builtin_engines = ["Google", "MyPC", "Open"]
+enabled_builtin_engines = ["Google", "Local", "Open"]
 custom_engines = []
 custom_apps = []
 ```
@@ -97,7 +97,7 @@ The engine used when you type a plain query with no `!bang`. Must match a name i
 
 ## `[search]`: engines and apps
 
-- `enabled_builtin_engines` - which of the built-in catalog show up in the engine picker and respond to their `!bang`. Google, MyPC, and Open are on by default; everything else in `engines.json` can be turned on from Settings' "More search engines" list. See [Bangs and Search Engines](Bangs-and-Search-Engines).
+- `enabled_builtin_engines` - which of the built-in catalog show up in the engine picker and respond to their `!bang`. Google, Local, and Open are on by default; everything else in `engines.json` can be turned on from Settings' "More search engines" list. See [Bangs and Search Engines](Bangs-and-Search-Engines).
 - `custom_engines` - your own engines, added from Settings' "Search engines" section - no rebuild required.
 - `custom_apps` - apps you pointed `!open` at by hand after it couldn't find them on its own. See [Bangs and Search Engines](Bangs-and-Search-Engines).
 
