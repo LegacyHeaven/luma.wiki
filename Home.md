@@ -27,8 +27,8 @@ New to LUMA? Start with [Installation](Installation), then [Configuration](Confi
 
 ## At a glance
 
-- Plain queries search Google (the default engine) directly; a `!bang` and a query jumps straight to one of 74 built-in entries (72 web engines plus `!mypc` and `!open`)
-- `!mypc` searches files on your own machine, `!open` launches an installed app by name — both work offline, no network request involved
+- Plain queries search Google (the default engine) directly; a `!bang` and a query jumps straight to one of 74 built-in entries (72 web engines plus `!local` and `!open`)
+- `!local` searches files on your own machine, `!open` launches an installed app by name — both work offline, no network request involved
 - Two windows sharing the same frontend code: a normal resizable **main window** (Compact/Standard/Roomy, Roomy by default), and a frameless **spotlight** bar summoned anywhere with a keyboard shortcut (`Alt+Space` by default)
 - Themes switch instantly from Settings, no restart — pick one from the built-in marketplace with one click, or drop in your own `theme.css`
 - Plugins add quick-answer bangs like `@time` and `@date` — install from a marketplace, a URL, or by hand, same as themes
