@@ -6,11 +6,12 @@
 - [[Theming]]
 - [[Plugins]]
 - [[Bangs and Search Engines|Bangs-and-Search-Engines]]
-- [[Logging and Diagnostics|Logging-and-Diagnostics]]
-- [[Community Translations|Community-Translations]]
+
 
 **For developers**
 - [[Developer Guide|Contributing]]
+- [[Logging and Diagnostics|Logging-and-Diagnostics]]
+- [[Community Translations|Community-Translations]]
 
 ---
 
