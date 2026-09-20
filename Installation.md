@@ -32,13 +32,13 @@ chmod +x luma-linux-x64
 ./luma-linux-x64
 ```
 
-Running it from somewhere like `~/Downloads` triggers a first-run install step: Luma copies itself to `~/.local/share/Luma/luma`, adds a `.desktop` entry (and a `~/Desktop` shortcut if that folder exists), and relaunches from there - a Discord-style first-run install, minus an actual installer. Every later launch (including from that shortcut, or double-clicking a fresh download again) just runs the installed copy - nothing gets re-copied once it's there, which is why nothing visibly happens if you run the original downloaded file a second time.
+Running it from somewhere like `~/Downloads` triggers a first-run install step: Luma copies itself to `~/.local/share/Luma/luma`, adds a `.desktop` entry (and a `~/Desktop` shortcut if that folder exists), and relaunches from there. Every later launch (including from that shortcut, or double-clicking a fresh download again) just runs the installed copy - nothing gets re-copied once it's there, which is why nothing visibly happens if you run the original downloaded file a second time.
 
 If your antivirus flags or quarantines the download: unsigned executables from a new publisher commonly trigger heuristic flags. If you want to verify the file yourself before running it, [build it from source](#building-from-source) instead so you know exactly what went into the binary.
 
 ## macOS
 
-macOS binaries aren't notarized (that costs an Apple developer account), so the first time you open one, **right-click it and choose "Open"** instead of double-clicking, to get past Gatekeeper, then confirm in the dialog that pops up. After that first launch it opens normally from then on.
+macOS binaries aren't notarized, so the first time you open one, **right-click it and choose "Open"** instead of double-clicking, to get past Gatekeeper, then confirm in the dialog that pops up. After that first launch it opens normally from then on.
 
 If you double-click instead of right-clicking, macOS will say the file is "damaged" or can't be opened - it isn't actually damaged. Delete the file, re-download it, then right-click (or Control-click) it and choose "Open"; this shows an explicit Gatekeeper prompt with an "Open" button that a plain double-click never gives you.
 
