@@ -61,7 +61,7 @@ Call `LumaPlugin.register()` once with a `handle(bangWord)` function. `bangWord`
 
 ## How a plugin bang is triggered
 
-Luma's bang parser accepts either `!` or `@` as the trigger character, so plugin bangs read as `@time` rather than `!time` - visually distinct from search-engine bangs, though `!time` works identically since both characters resolve through the same bang table. Unlike a search engine, a plugin bang works with **no query text at all** - `@time` alone is a complete, valid search; you don't need to type anything after it.
+Plugin bangs use `@` instead of `!` - `@time`, not `!time` - so they're visually distinct from search-engine bangs, which stay on `!`. Unlike a search engine, a plugin bang works with **no query text at all** - `@time` alone is a complete, valid search; you don't need to type anything after it.
 
 ## Installing a plugin
 
