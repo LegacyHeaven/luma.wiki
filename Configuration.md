@@ -53,9 +53,7 @@ custom_apps = []
 
 ## `shortcut`
 
-Any combination [tauri-plugin-global-shortcut](https://github.com/tauri-apps/plugins-workspace) accepts: modifiers (`Control`/`Ctrl`, `Alt`/`Option`, `Shift`, `Super`/`Cmd`/`Command`, or the cross-platform `CommandOrControl`) joined with `+`, ending in one key (a letter, digit, `Space`, `F1`-`F24`, arrow keys, etc). Examples: `Alt+Space`, `CommandOrControl+Shift+K`, `Super+Space`.
-
-The Settings window's shortcut field records this for you - click it and press your combo.
+Click the shortcut field in Settings and press your combo - Luma records it for you. Any combination of modifier keys plus one key works, for example `Alt+Space` or `Ctrl+Shift+K`.
 
 ## `browser_mode`
 
