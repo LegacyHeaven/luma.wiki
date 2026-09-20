@@ -4,76 +4,17 @@ Luma's look is entirely CSS-variable driven.
 
 ### Contents
 
-- [A theme is a folder with two files](#a-theme-is-a-folder-with-two-files)
-- [Starting from the default theme](#starting-from-the-default-theme)
-- [Built-in marketplace themes](#built-in-marketplace-themes)
+- [Built-in themes](#built-in-themes)
 - [Installing a theme](#installing-a-theme)
 - [Uninstalling a theme](#uninstalling-a-theme)
 - [Custom CSS without a whole new theme](#custom-css-without-a-whole-new-theme)
-- [Spotlight mode](#spotlight-mode)
 - [Next](#next)
 
-## A theme is a folder with two files
+## Built-in themes
 
-```
-my-theme/
-├── theme.json     # manifest
-└── theme.css      # the stylesheet
-```
+Two themes are built into Luma itself and always available in the theme picker, no install needed: `luma-default`, the full purple/glow look Luma ships with, and `blank`, a plain grayscale base with no glow, gradients, or animation - a clean canvas if you'd rather not start from the default palette.
 
-`theme.json`:
-
-```json
-{
-  "id": "my-theme",
-  "name": "My Theme",
-  "author": "you",
-  "version": "1.0.0",
-  "description": "A short description.",
-  "type": "dark",
-  "css": "theme.css"
-}
-```
-
-`id` is what you set `appearance.theme` to in `config.toml` (see [Configuration](Configuration)) - make it a unique, filesystem-safe slug.
-
-## Starting from the default theme
-
-Copy `src-tauri/resources/themes/luma-default/` as a starting point. Its `theme.css` defines every custom property Luma's markup relies on:
-
-```css
-:root {
-  --color-white: #fff;
-  --color-dark-mode: #0a0510;
-  --color-purple: #8000ff;
-  --color-light-purple: #cf59e6;
-  --color-light-blue: #f5f2ff;
-  --color-gray: #c4c4c4;
-  --box-first-color: #180d29;      /* dropdown item background */
-  --box-border-color: #3a1f5c;     /* borders throughout */
-  --font-family: 'Fira Code', 'JetBrains Mono', 'Cascadia Code', monospace;
-}
-```
-
-A palette swap is the fastest theme to make: copy the folder, edit these nine variables, rename `id`/`name`/`author`, done. For a deeper reskin, the classes it styles are commented in `theme.css` - `.brand`, `.motto`, `.searchbar-tag`, `.search-box`, `.engine-selector` / `.engine-list`, `.hint`, and the `body.spotlight-mode` rules for the floating spotlight panel specifically (see below).
-
-### What each variable actually touches
-
-| Variable | Used for |
-|---|---|
-| `--color-white` | Primary text - the brand wordmark, active/selected text, headings |
-| `--color-dark-mode` | The app background |
-| `--color-purple` | Accent - focus rings, hover borders, the brand dot, scrollbar thumb |
-| `--color-light-purple` | Secondary accent - links, active engine name, hover text |
-| `--color-light-blue` | Highlight glow (search box focus shadow) |
-| `--color-gray` | Secondary/muted text - hints, placeholders, descriptions |
-| `--box-first-color` | Background for dropdown items, log lines, and boxed panels |
-| `--box-border-color` | Borders on inputs, dropdowns, and panels throughout |
-| `--font-family` | Every piece of text in the app - it's a monospace UI end to end |
-
-## Built-in marketplace themes
-
-Six themes ship in the marketplace out of the box - a quick reference if you'd rather start from one of these than the default:
+Beyond those two, six more ship in the marketplace - a quick reference if you'd rather start from one of these:
 
 | Theme | Feel |
 |---|---|
@@ -99,7 +40,7 @@ Every non-built-in theme in the picker has a small remove button next to it, and
 
 ## Custom CSS without a whole new theme
 
-Settings has a "Custom CSS" box for small tweaks that load after the active theme. It's saved to `config.toml` as `appearance.custom_css`. This is the fastest way to try a variable override without making a whole theme folder. Both this and any theme's `theme.css` are run through a sanitizer before being applied - `@import`, `expression()`, `javascript:` URLs, and `-moz-binding` are stripped, so pasted CSS from an untrusted source can't reach outside the stylesheet itself:
+Settings has a "Custom CSS" box for small tweaks that load after the active theme, saved to `config.toml` as `appearance.custom_css`. This is the fastest way to try a variable override without making a whole theme folder - both this and any theme's `theme.css` are run through a sanitizer before being applied, so pasted CSS from an untrusted source can't reach outside the stylesheet itself:
 
 ```css
 :root {
@@ -108,31 +49,9 @@ Settings has a "Custom CSS" box for small tweaks that load after the active them
 }
 ```
 
-## Spotlight mode
-
-The floating spotlight reuses the same `theme.css`, so your theme works there automatically. Luma adds a `spotlight-mode` class to `<body>` when running in that mode - use it to hide chrome that doesn't belong in a small floating window, and style the panel itself:
-
-```css
-body.spotlight-mode .hint,
-body.spotlight-mode .particles,
-body.spotlight-mode .motto {
-  display: none;
-}
-
-body.spotlight-mode .search-shell {
-  background: rgba(10, 5, 16, .92);
-  border-radius: 12px;
-  backdrop-filter: blur(18px);
-}
-```
-
-`.search-shell` wraps the engine selector and search box - it's what should look like a floating panel.
-
-Want your theme in the in-app marketplace instead of just a URL people paste in? See the [Developer Guide's publishing section](Contributing#publishing-a-theme-to-the-marketplace).
-
-You can also just share the folder as a GitHub Gist, or point people at the "Add theme by URL" box if you'd rather not go through the marketplace at all.
+The full list of variables you can override this way, plus everything else about building a theme from scratch, is in [[Creating a Theme]].
 
 ## Next
 
+- **[[Creating a Theme]]** - the manifest schema, the full CSS variable reference, and publishing to the marketplace, if you want to build your own
 - [Configuration](Configuration) to set `appearance.theme` to your new theme's id
-- [Contributing / Developer Guide](Contributing) if you're building a theme for the marketplace, not just yourself
