@@ -9,7 +9,7 @@ Plugins add quick-answer bangs - type `@time`, get the time back, no page load. 
 - [How a plugin bang is triggered](#how-a-plugin-bang-is-triggered)
 - [Installing a plugin](#installing-a-plugin)
 - [Enabling, disabling, and uninstalling](#enabling-disabling-and-uninstalling)
-- [A word on the sandbox - there isn't one](#a-word-on-the-sandbox---there-isnt-one)
+- [How the sandbox works](#how-the-sandbox-works)
 - [Next](#next)
 
 ## A plugin is a folder with two files
@@ -75,9 +75,11 @@ Three ways, same as themes:
 
 Every plugin in the Settings → Customize → Plugins list has a checkbox to enable or disable it without removing its files, and an X to uninstall it outright (deletes its folder from `<config dir>/plugins/`). Nothing is protected from uninstalling the way `luma-default` is for themes - every plugin, including Time & Date, can be removed the same way.
 
-## A word on the sandbox - there isn't one
+## How the sandbox works
 
-This is worth stating plainly rather than glossing over: plugin JS runs via `new Function("LumaPlugin", source)`, with only a `register()` capability handed to it - no `window`, no `document`, no `invoke` passed in directly. That stops a plugin from casually reaching Luma's own frontend state, but it does **not** stop a plugin's code from reaching the page's global scope by other means; this is not a real security boundary, just friction against accidental interference. Luma doesn't run any static or runtime scanning on plugin code today (tracked as a known gap, along with the same question for marketplace themes and locale files) - only install a plugin whose source you trust, the same way you'd think twice before running someone else's shell script. This is also why the marketplace only lists Luma's own Time & Date plugin today rather than being pre-populated with third-party plugins.
+Plugin JS runs inside a hidden `<iframe sandbox="allow-scripts">` (`src/plugin-sandbox.html`), not in the main window. Leaving out `allow-same-origin` gives that iframe an opaque, unique origin, so it can't read or touch `window`/`document` in the main window even by accident - the two sides only talk over `postMessage`. The iframe's own CSP (`default-src 'none'; script-src 'unsafe-inline' 'unsafe-eval'`) blocks every network request a plugin might try (`fetch`, `XMLHttpRequest`, WebSocket, dynamic `import`), while still allowing the `new Function("LumaPlugin", source)` call that loads the plugin's `handle()`.
+
+A `register(id, source)` call loads a plugin into the sandbox and confirms it registered; `handle(pluginId, bang, query)` sends a bang to it and gets back `{ text }` or `null` over the same channel. `scripts/scan-marketplace.js` also runs in CI against every file under `marketplace/`, flagging plugin or theme code that references `eval`, `fetch`, storage, or Tauri globals before it can be merged. Theme and custom CSS go through a separate sanitizer that strips `@import`, `expression()`, `javascript:` URLs, and `-moz-binding` before it's ever applied. None of this makes an untrusted plugin's *answers* trustworthy - only install one whose source you'd be fine reading in full - but the plugin can no longer reach Luma's own state or the network regardless.
 
 ## Next
 
