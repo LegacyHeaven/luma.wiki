@@ -99,7 +99,7 @@ Every non-built-in theme in the picker has a small remove button next to it, and
 
 ## Custom CSS without a whole new theme
 
-Settings has a "Custom CSS" box for small tweaks that load after the active theme. It's saved to `config.toml` as `appearance.custom_css`. This is the fastest way to try a variable override without making a whole theme folder:
+Settings has a "Custom CSS" box for small tweaks that load after the active theme. It's saved to `config.toml` as `appearance.custom_css`. This is the fastest way to try a variable override without making a whole theme folder. Both this and any theme's `theme.css` are run through a sanitizer before being applied - `@import`, `expression()`, `javascript:` URLs, and `-moz-binding` are stripped, so pasted CSS from an untrusted source can't reach outside the stylesheet itself:
 
 ```css
 :root {
