@@ -13,6 +13,7 @@ Luma resolves search input two ways:
 - [The full built-in catalog](#the-full-built-in-catalog)
 - [Adding your own engine](#adding-your-own-engine)
 - [Bang collisions](#bang-collisions)
+- [Frecency-ranked ordering](#frecency-ranked-ordering)
 - [Next](#next)
 
 ## The default engine list is short on purpose
@@ -176,6 +177,10 @@ Settings' "Search engines" section adds one at runtime - name, a search URL with
 If two engines claim the same bang, the one registered later wins. Pick something that doesn't collide with a built-in bang unless you're intentionally overriding it - Settings' "Add engine" form checks for this and refuses a colliding bang.
 
 Want to add one to the built-in catalog instead (so it ships for everyone, not just your install)? That needs a rebuild - see the [Developer Guide's engine section](Contributing#adding-a-search-engine), which also covers the engine object's JSON shape and the `template`/`custom`/`param` distinction.
+
+## Frecency-ranked ordering
+
+Settings' "Search & apps" section has a "Rank suggestions by usage" toggle, off by default. Turn it on and Luma starts counting every `!bang`/`@bang` you actually type - the count lives in `config.toml` under `[frecency] bang_usage` (see [Configuration](Configuration)) - and reorders the whole engine/bang list by it, most-used first. That covers built-in engines, your own custom ones, and plugin bangs alike, so whichever you actually reach for the most floats to the top instead of sitting wherever config order or the alphabet put it. Leave it off and the list stays in plain config order, same as always.
 
 ## Next
 
