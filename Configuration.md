@@ -6,7 +6,9 @@ Luma is configured through `config.toml` in the OS-standard app-config directory
 |---|---|
 | Linux | `~/.config/luma/config.toml` |
 | macOS | `~/Library/Application Support/dev.luma.app/config.toml` |
-| Windows | `%APPDATA%\dev.luma.app\config.toml` |
+| Windows | next to `luma.exe`, typically `%LOCALAPPDATA%\Luma\config.toml` |
+
+Windows is the one platform where this isn't a fixed system folder - Luma keeps its config portable, next to whichever copy of the executable is actually running. A one-time migration copies your config and themes over automatically the first time a newly-installed copy launches, if an older config exists at the previous fixed location.
 
 ### Contents
 
