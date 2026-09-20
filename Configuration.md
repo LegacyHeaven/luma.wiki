@@ -20,6 +20,7 @@ Windows is the one platform where this isn't a fixed system folder - Luma keeps 
 - [`default_engine`](#default_engine)
 - [Window settings](#window-settings)
 - [`[search]`: engines and apps](#search-engines-and-apps)
+- [Backup and restore](#backup-and-restore)
 - [Recipes](#recipes)
 - [Next](#next)
 
@@ -37,6 +38,7 @@ debug_logging = false
 check_for_updates = true
 show_spotlight_branding = false
 disable_animations = false
+frecency_ranking = false         # rank the engine/bang list by actual usage instead of config order
 
 [appearance]
 theme = "luma-default"           # a folder name under <config dir>/themes/
@@ -51,6 +53,9 @@ main_window_size = "roomy"       # "compact", "default" (labeled "Standard" in S
 enabled_builtin_engines = ["Google", "Local", "Open"]
 custom_engines = []
 custom_apps = []
+
+[frecency]
+bang_usage = {}                  # populated automatically once frecency_ranking is on - not meant to be hand-edited
 ```
 
 ## `shortcut`
@@ -76,6 +81,7 @@ When `true` (default), clicking away from the spotlight or switching apps hides 
 - `check_for_updates` - silently checks GitHub Releases on launch and shows an "Update available" banner. Settings' "Check for updates" button works regardless of this setting.
 - `show_spotlight_branding` - shows a small "LUMA." wordmark above the spotlight bar.
 - `disable_animations` - turns off the spotlight and main-window entrance animation.
+- `frecency_ranking` - off by default. When on, Luma counts every `!bang`/`@bang` you actually type and reorders the engine/bang list - built-in, custom, and plugin bangs alike - most-used first. See [Bangs and Search Engines](Bangs-and-Search-Engines#frecency-ranked-ordering) for details.
 
 ## `default_engine`
 
@@ -100,6 +106,16 @@ The engine used when you type a plain query with no `!bang`. Must match a name i
 - `enabled_builtin_engines` - which of the built-in catalog show up in the engine picker and respond to their `!bang`. Google, Local, and Open are on by default; everything else in `engines.json` can be turned on from Settings' "More search engines" list. See [Bangs and Search Engines](Bangs-and-Search-Engines).
 - `custom_engines` - your own engines, added from Settings' "Search engines" section - no rebuild required.
 - `custom_apps` - apps you pointed `!open` at by hand after it couldn't find them on its own. See [Bangs and Search Engines](Bangs-and-Search-Engines).
+
+## Backup and restore
+
+Settings → Advanced → "Backup & restore" moves your whole setup in or out of a single file:
+
+- **Backup settings (.toml)** - saves just `config.toml` - your engines, bangs, and preferences.
+- **Full backup (.zip)** - saves `config.toml` plus your entire `themes/` and `plugins/` folders, zipped up.
+- **Restore from file…** - accepts either kind: pick a `.zip` full backup or a plain `.toml` config file, and Luma figures out which from the extension. Restoring overwrites your current config (and, for a `.zip`, your installed themes and plugins) and reloads Settings.
+
+Handy for moving to a new machine, or just keeping a copy before you go tinkering.
 
 ## Recipes
 
