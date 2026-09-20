@@ -170,7 +170,6 @@ If nothing matches on any platform, `!open` falls back to a native file picker s
 ## Adding your own engine
 
 Settings' "Search engines" section adds one at runtime - name, a search URL with `%s` where the query goes, and a bang - no rebuild needed. It's saved to `config.toml` under `[search] custom_engines` (see [Configuration](Configuration)).
-The parsing logic lives in one place, `src/vendor/engine/bangdeck.js`, and the built-in engine list is `src-tauri/resources/engines.json`.
 
 ## Bang collisions
 
