@@ -9,8 +9,7 @@ This is Luma's developer hub - dev environment setup, where everything lives in 
 - [Where things live](#where-things-live)
 - [How settings apply without a restart](#how-settings-apply-without-a-restart)
 - [Adding a search engine](#adding-a-search-engine)
-- [Publishing a theme to the marketplace](#publishing-a-theme-to-the-marketplace)
-- [Publishing a plugin to the marketplace](#publishing-a-plugin-to-the-marketplace)
+- [Publishing a theme or plugin to the marketplace](#publishing-a-theme-or-plugin-to-the-marketplace)
 - [Contributing a translation back](#contributing-a-translation-back)
 - [Logging from code](#logging-from-code)
 - [How the first-run install step works](#how-the-first-run-install-step-works)
@@ -140,31 +139,14 @@ buildSearchUrl(engineKey, query) {
 
 Add an entry to `src-tauri/resources/engines.json` following the shape above, pick a bang that doesn't collide with an existing one (Settings' "Add engine" form checks collisions for custom engines, but the static catalog has no such check - only code review), rebuild, and open a PR. See [[Bangs and Search Engines]] for the full current table.
 
-## Publishing a theme to the marketplace
+## Publishing a theme or plugin to the marketplace
 
-See [[Theming]] for the folder layout (`theme.json` + `theme.css`) and the CSS variables Luma's markup relies on. To get a theme into the in-app marketplace so anyone can install it with one click:
+Full walkthroughs, including the manifest schema, the marketplace `index.json` shape, and the "two separate copies of the same metadata" gotcha, now live on their own pages:
 
-1. Put the theme's folder under `marketplace/themes/<your-id>/` in this repo.
-2. Add an entry to `marketplace/index.json` pointing at its raw `theme.css`/`theme.json` URLs on `raw.githubusercontent.com` - match the shape of the existing six entries.
-3. Open a PR.
+- **[[Creating a Theme]]** - `theme.json`/`theme.css` layout, the CSS variable reference, and publishing to `marketplace/index.json`
+- **[[Writing a Plugin]]** - `plugin.json`/`plugin.js` layout, the sandbox contract, and publishing to `marketplace/plugins/index.json`
 
-Prefer not to deal with git and a PR? Open a [theme submission issue](../../issues/new?template=theme_submission.yml) instead - fill in the form with a link to your `theme.css` (a Gist works fine) and it'll get added for you. Small palette-only themes don't need a PR at all for this reason.
-
-Once merged, your theme shows up for everyone under Settings → Appearance → Theme marketplace - no update needed, since `fetch_marketplace_index()` (`marketplace.rs`) does a plain, uncached `GET` of `marketplace/index.json` from `raw.githubusercontent.com` every time Settings loads the Appearance tab, switches marketplace page, or you click Prev/Next.
-
-## Publishing a plugin to the marketplace
-
-See [[Plugins]] for the folder layout (`plugin.json` + `plugin.js`) and the `LumaPlugin.register({ handle })` contract every plugin implements. To get a plugin into the in-app marketplace:
-
-1. Put the plugin's `plugin.js` (and, optionally, `plugin.json`) somewhere with a stable raw URL - either under `marketplace/plugins/<your-id>/` in this repo, or hosted elsewhere (a Gist works).
-2. Add an entry to `marketplace/plugins/index.json` (`id`, `name`, `author`, `description`, `js_url`, and optionally `json_url` if you're not bundling the manifest into the JS itself) pointing at the raw URL(s).
-3. Open a PR.
-
-`marketplace/plugins/index.json` currently lists Luma's own Time & Date plugin only - no third-party plugin has been submitted yet. Plugin JS now runs isolated in a sandboxed iframe with no network access (see [[Plugins]]'s sandbox section), and `scripts/scan-marketplace.js` runs in CI against everything under `marketplace/`, but a submission still gets a manual read before merge. `fetch_plugin_marketplace_index()` (`plugins.rs`) fetches it fresh from `raw.githubusercontent.com` every time Settings loads the Plugin marketplace section, the same uncached-`GET`-per-load pattern the theme marketplace uses.
-
-### A gotcha worth knowing before you edit `index.json`
-
-The marketplace catalog (`marketplace/index.json`) and each theme's own `marketplace/themes/<id>/theme.json` are **two separate copies of the same metadata** (name, author, id) - nothing keeps them in sync automatically. If you rename a theme or change its author, you have to edit both files, in the same PR. The in-app marketplace grid renders from `index.json` alone; a mismatched `theme.json` only matters if someone installs the theme and later inspects the local copy. Editing only one of the two is exactly the kind of change that looks committed and correct in the file you touched, while the marketplace keeps showing the old value indefinitely - it isn't a caching bug, there's no cache in this path at all, just a second data source nobody updated.
+Both marketplaces work the same way operationally: a PR (or, for themes, a [theme submission issue](../../issues/new?template=theme_submission.yml) if you'd rather skip git) merges into this repo, and `fetch_marketplace_index()`/`fetch_plugin_marketplace_index()` (`marketplace.rs`/`plugins.rs`) pick it up immediately with a plain, uncached `GET` every time Settings loads that marketplace section - no release or update needed on Luma's side.
 
 ## Contributing a translation back
 
