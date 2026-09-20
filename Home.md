@@ -22,6 +22,8 @@ New to LUMA? Start with [Installation](Installation), then [Configuration](Confi
 ## Building or extending LUMA
 
 - **[Contributing / Developer Guide](Contributing)** - dev environment setup, pre-PR checks, where everything lives in the codebase, and a deep-dive into every internal system (the engine catalog's `template`/`custom`/`param` shapes, the marketplace, the updater, the first-run installer, and more)
+- **[Writing a Plugin](Writing-a-Plugin)** - the manifest schema, the sandbox contract, and publishing to the marketplace
+- **[Creating a Theme](Creating-a-Theme)** - the manifest schema, the full CSS variable reference, and publishing to the marketplace
 - **[Logging and Diagnostics](Logging-and-Diagnostics)** - the advanced logging system, log format, and debug console
 - **[Community Translations](Community-Translations)** - add a new language in one file
 
