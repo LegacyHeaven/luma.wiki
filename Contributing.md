@@ -160,7 +160,7 @@ See [[Plugins]] for the folder layout (`plugin.json` + `plugin.js`) and the `Lum
 2. Add an entry to `marketplace/plugins/index.json` (`id`, `name`, `author`, `description`, `js_url`, and optionally `json_url` if you're not bundling the manifest into the JS itself) pointing at the raw URL(s).
 3. Open a PR.
 
-`marketplace/plugins/index.json` currently lists Luma's own Time & Date plugin only - no third-party plugin has been submitted yet, deliberately, since plugin execution isn't sandboxed (see [[Plugins]]'s "there isn't one" section) and nothing here has been reviewed for that yet. `fetch_plugin_marketplace_index()` (`plugins.rs`) fetches it fresh from `raw.githubusercontent.com` every time Settings loads the Plugin marketplace section, the same uncached-`GET`-per-load pattern the theme marketplace uses.
+`marketplace/plugins/index.json` currently lists Luma's own Time & Date plugin only - no third-party plugin has been submitted yet. Plugin JS now runs isolated in a sandboxed iframe with no network access (see [[Plugins]]'s sandbox section), and `scripts/scan-marketplace.js` runs in CI against everything under `marketplace/`, but a submission still gets a manual read before merge. `fetch_plugin_marketplace_index()` (`plugins.rs`) fetches it fresh from `raw.githubusercontent.com` every time Settings loads the Plugin marketplace section, the same uncached-`GET`-per-load pattern the theme marketplace uses.
 
 ### A gotcha worth knowing before you edit `index.json`
 
