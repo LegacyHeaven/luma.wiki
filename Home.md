@@ -1,6 +1,6 @@
 # LUMA
 
-**One search. Every direction.** A fast, open-source spotlight-style search launcher for Linux, macOS and Windows, built with [Tauri](https://tauri.app).
+**One search. Every direction.** A fast, open-source spotlight-style search launcher for Linux, macOS and Windows.
 
 New to LUMA? Start with [Installation](Installation), then [Configuration](Configuration) once it's running.
 
