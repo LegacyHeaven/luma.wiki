@@ -81,7 +81,7 @@ When `true` (default), clicking away from the spotlight or switching apps hides 
 - `check_for_updates` - silently checks GitHub Releases on launch and shows an "Update available" banner. Settings' "Check for updates" button works regardless of this setting.
 - `show_spotlight_branding` - shows a small "LUMA." wordmark above the spotlight bar.
 - `disable_animations` - turns off the spotlight and main-window entrance animation.
-- `frecency_ranking` - off by default. When on, Luma counts every `!bang`/`@bang` you actually type and reorders the engine/bang list - built-in, custom, and plugin bangs alike - most-used first. See [Bangs and Search Engines](Bangs-and-Search-Engines#frecency-ranked-ordering) for details.
+- `frecency_ranking` - off by default. When on, Luma counts every `!bang`/`@bang` you actually type and reorders the engine/bang list - built-in, custom, and plugin bangs alike - most-used first. See [Bangs and Search Engines](Bangs-and-Search-Engines#rank-by-usage) for details.
 
 ## `default_engine`
 
@@ -109,11 +109,14 @@ The engine used when you type a plain query with no `!bang`. Must match a name i
 
 ## Backup and restore
 
-Settings → Advanced → "Backup & restore" moves your whole setup in or out of a single file:
+Settings → Advanced → "Backup & restore" moves your whole setup in or out of a file:
 
 - **Backup settings (.toml)** - saves just `config.toml` - your engines, bangs, and preferences.
 - **Full backup (.zip)** - saves `config.toml` plus your entire `themes/` and `plugins/` folders, zipped up.
-- **Restore from file…** - accepts either kind: pick a `.zip` full backup or a plain `.toml` config file, and Luma figures out which from the extension. Restoring overwrites your current config (and, for a `.zip`, your installed themes and plugins) and reloads Settings.
+
+Both backup buttons save automatically, no file dialog: an overwritten copy always lands on your Desktop, and a timestamped copy is archived under `<config dir>/backups/`, which keeps only the 6 most recent archives per type and deletes older ones automatically.
+
+- **Restore from file…** - still asks you to pick a file, since restoring needs you to choose which backup. Accepts either kind: a `.zip` full backup or a plain `.toml` config file, and Luma figures out which from the extension. Restoring overwrites your current config (and, for a `.zip`, your installed themes and plugins) and reloads Settings.
 
 Handy for moving to a new machine, or just keeping a copy before you go tinkering.
 
